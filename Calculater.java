@@ -1,11 +1,11 @@
 class Calculater{
 
-public static void add(int num1 , int num2){
+public static int add(int num1 , int num2){
 	int total = num1 + num2;
-		System.out.println(total);
+		return total;
 }
-public static void sub(int num1 , int num2){
-	int total1 = num1 - num2;
-		System.out.println(total1);
+public static int sub(int num1 , int num2){
+	int sum = num1 - num2;
+		return sum;
 }
 }
