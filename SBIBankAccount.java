@@ -57,6 +57,16 @@ class SBIBankAccount {
 		}
 		return isAccountRegistered;
 	}
+	public static boolean registerValidate(){
+		
+		boolean isUserValidate = false;
+		
+		if(isUserValidate == true)
+			System.out.println("User validator and registered success");
+		else System.out.println("User not validator and registered success");
+		
+		return isUserValidate;
+	}
 
 	public static void getAccountDetails(){
 		System.out.println("Account holder name: " + accountHolderName);

@@ -62,6 +62,17 @@ class BusBooking{
 		}
 		return isBooking;
 	}
+	public static boolean registerValidate(){
+		boolean isUserValidate = false;
+		
+		if(isUserValidate == true){
+			System.out.println("User register and validate success");
+		}else System.out.println("User not register and validate success");
+		
+		return isUserValidate;
+	}
+	
+	
 		public static void getUserInfo(){
 			System.out.println("The passenger First Name is : "+ passengerFirstName);
 			System.out.println("The passenger last Name is: "+ passengerLastName);

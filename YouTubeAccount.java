@@ -51,6 +51,15 @@ class YouTubeAccount {
 		}
 		return isAccountCreated;
 	}
+	public static boolean registerValidate(){
+		boolean isUserValidate = false;
+		
+		if(isUserValidate == true){
+			System.out.println("User register and validate success");
+		}else System.out.println("User not register and validate success");
+		
+		return isUserValidate;
+	}
 
 	public static void getChannelDetails(){
 		System.out.println("First Name: " + firstName);
