@@ -5,7 +5,7 @@ import com.xworkz.libraryapp.validator.BookValidator;
 
 public class Library {
 
-BookDetails bookDetails;
+/*BookDetails bookDetails;
     public boolean addBookDetails(BookDetails bookDetails){
         boolean isBookAdded = false;
         boolean isBookInfoValid = false;
@@ -28,5 +28,34 @@ BookDetails bookDetails;
         System.out.println("Book price: "+bookDetails.getPrice());
         System.out.println("Book pages: "+bookDetails.getPages());
         System.out.println("Book publication year: "+bookDetails.getPublicationYear());
+    }*/
+
+    BookDetails[] bookDetail = new BookDetails[14];
+    int index;
+
+    public boolean addBook(BookDetails bookDetails){
+        boolean isBookAdded = false;
+        if (bookDetails != null){
+            bookDetail[index++]=bookDetails;
+            isBookAdded = true;
+        }
+        else {
+            System.out.println("Invalid bookdetails");
+        }
+        return isBookAdded;
+    }
+
+    public void getAllBooks() {
+        System.out.println("List of books are: "+bookDetail.length);
+        for (BookDetails bookDetails : bookDetail) {
+            System.out.println("The book id: " + bookDetails.getBookId());
+            System.out.println("Book title: "+bookDetails.getTitle());
+            System.out.println("Book auther: "+bookDetails.getAuther());
+            System.out.println("Book publisher: "+bookDetails.getPublisher());
+            System.out.println("Book price: "+bookDetails.getPrice());
+            System.out.println("Book pages: "+bookDetails.getPages());
+            System.out.println("Book publication year: "+bookDetails.getPublicationYear());
+            System.out.println("");
+        }
     }
 }

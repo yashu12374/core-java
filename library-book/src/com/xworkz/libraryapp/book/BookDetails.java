@@ -1,5 +1,12 @@
 package com.xworkz.libraryapp.book;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
 public class BookDetails {
 
     private  int bookId;
@@ -10,7 +17,7 @@ public class BookDetails {
     private int pages;
     private int publicationYear;
 
-    public int getBookId() {
+    /*public int getBookId() {
         return bookId;
     }
 
@@ -52,5 +59,5 @@ public class BookDetails {
     }
     public void setPublicationYear(int publicationYear){
         this.publicationYear = publicationYear;
-    }
+    }*/
 }

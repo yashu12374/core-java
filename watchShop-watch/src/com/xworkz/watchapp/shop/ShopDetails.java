@@ -1,5 +1,12 @@
 package com.xworkz.watchapp.shop;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
 public class ShopDetails {
    private int shopId;
    private String shopName;
@@ -10,7 +17,7 @@ public class ShopDetails {
    private String openingTime;
    private String closingTime;
 
-   public int getShopId() {
+   /*public int getShopId() {
       return shopId;
    }
    public void setShopId(int shopId){
@@ -57,5 +64,5 @@ public class ShopDetails {
    }
    public void setClosingTime(String closingTime){
       this.closingTime = closingTime;
-   }
+   }*/
 }

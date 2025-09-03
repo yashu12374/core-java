@@ -1,6 +1,14 @@
 package com.xworkz.policestationapp.station;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
 public class Station {
+
    private int stationId;
    private String stationName;
    private String location;
@@ -9,7 +17,7 @@ public class Station {
    private String inChargeName;
    private int yearEstablished;
 
-   public int getStationId(){
+   /*public int getStationId(){
        return stationId;
    }
    public void setStationId(int stationId){
@@ -50,5 +58,5 @@ public class Station {
    }
    public void setYearEstablished(int yearEstablished) {
         this.yearEstablished = yearEstablished;
-   }
+   }*/
 }

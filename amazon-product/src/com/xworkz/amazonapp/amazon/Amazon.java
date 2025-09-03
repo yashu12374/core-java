@@ -4,7 +4,36 @@ import com.xworkz.amazonapp.product.Product;
 import com.xworkz.amazonapp.validator.ProductValidator;
 
 public class Amazon {
-    Product product;
+    Product[] products = new Product[19];
+    int index;
+
+    public boolean addProduct(Product product){
+        boolean isProductAdded = false;
+        if (product != null){
+            products[index++]=product;
+            isProductAdded = true;
+        }
+        else {
+            System.out.println("Invalid product");
+        }
+        return isProductAdded;
+    }
+
+    public void getProduct(){
+        System.out.println("List of Product: "+products.length);
+        for (Product product : products){
+            System.out.println("Product id: "+product.getProductId());
+            System.out.println("Product name: "+product.getProductName());
+            System.out.println("Product brand: "+product.getBrand());
+            System.out.println("Product model name: "+product.getModelName());
+            System.out.println("Product color: "+product.getColor());
+            System.out.println("Product price: "+product.getPrice());
+            System.out.println("Product item weight: "+product.getItemWeight());
+            System.out.println("");
+        }
+    }
+
+    /*Product product;
     public boolean addProduct(Product product){
         boolean isProductAdded = false;
         boolean isProductInfo = false;
@@ -34,7 +63,7 @@ public class Amazon {
         System.out.println("Product color: "+product.getColor());
         System.out.println("Product price: "+product.getPrice());
         System.out.println("Product item weight: "+product.getItemWeight());
-    }
+    }*/
 
     }
 

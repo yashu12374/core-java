@@ -1,5 +1,12 @@
 package com.xworkz.amazonapp.product;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
 public class Product {
 
    private int productId;
@@ -10,7 +17,7 @@ public class Product {
    private double price;
    private String itemWeight;
 
-    public int getProductId() {
+   /* public int getProductId() {
         return productId;
     }
     public void setProductId(int productId) {
@@ -51,6 +58,6 @@ public class Product {
     }
     public void setItemWeight(String itemWeight) {
         this.itemWeight = itemWeight;
-    }
+    }*/
 }
 

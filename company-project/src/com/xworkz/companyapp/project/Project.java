@@ -1,5 +1,12 @@
 package com.xworkz.companyapp.project;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
 public class Project {
    private int projectId;
    private String projectName;
@@ -10,7 +17,7 @@ public class Project {
    private double budget;
    private String deadLine;
 
-   public int getProjectId(){
+   /*public int getProjectId(){
        return projectId;
    }
    public void setProjectId(int projectId){
@@ -57,6 +64,6 @@ public class Project {
    }
    public void setDeadLine(String deadLine){
        this.deadLine = deadLine;
-   }
+   }*/
 
 }

@@ -1,5 +1,13 @@
 package com.xworkz.hospitalapp.patient;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
+
 public class Patient {
 
     private int patientId;
@@ -10,7 +18,7 @@ public class Patient {
     private String admissionDate;
     private String doctorAssigned;
 
-    public int getPatientId(){
+    /*public int getPatientId(){
         return patientId;
     }
     public void setPatientId(int patientId){
@@ -51,5 +59,5 @@ public class Patient {
     }
     public void setDoctorAssigned(String doctorAssigned){
         this.doctorAssigned = doctorAssigned;
-    }
+    }*/
 }

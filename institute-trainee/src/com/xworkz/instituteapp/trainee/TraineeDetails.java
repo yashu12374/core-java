@@ -1,6 +1,12 @@
 package com.xworkz.instituteapp.trainee;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+@NoArgsConstructor
+@Setter
+@Getter
 public class TraineeDetails {
 
     private String instituteName;
@@ -14,7 +20,7 @@ public class TraineeDetails {
     private String contactNumber;
     private String emailID;
 
-    public String getInstituteName(){
+    /*public String getInstituteName(){
         return instituteName;
     }
     public void setInstituteName(String instituteName){
@@ -73,5 +79,5 @@ public class TraineeDetails {
     }
     public void setEmailID(String emailID){
         this.emailID = emailID;
-    }
+    }*/
 }
