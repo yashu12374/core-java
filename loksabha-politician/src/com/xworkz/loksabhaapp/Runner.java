@@ -1,6 +1,7 @@
 package com.xworkz.loksabhaapp;
 
 import com.xworkz.loksabhaapp.loksabha.LokSabha;
+import com.xworkz.loksabhaapp.loksabha.LokSabhaImpl;
 import com.xworkz.loksabhaapp.politician.Politician;
 
 import java.util.Scanner;
@@ -12,7 +13,7 @@ public class Runner {
         System.out.println("Enter no politicians:");
         int size = scanner.nextInt();
 
-        LokSabha lokSabha = new LokSabha(size);
+        LokSabhaImpl lokSabha = new LokSabhaImpl(size);
         for (int i=0; i<size; i++){
             Politician politician = new Politician();
             System.out.println("Enter politicianId:");

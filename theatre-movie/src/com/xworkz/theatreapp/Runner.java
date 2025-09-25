@@ -2,6 +2,7 @@ package com.xworkz.theatreapp;
 
 import com.xworkz.theatreapp.movie.Movie;
 import com.xworkz.theatreapp.theatre.Theatre;
+import com.xworkz.theatreapp.theatre.TheatreImpl;
 
 import java.util.Scanner;
 
@@ -14,7 +15,7 @@ public class Runner {
         System.out.println("Enter the no of movies");
         int size = scanner.nextInt();
 
-        Theatre theatre = new Theatre(size);
+        TheatreImpl theatre = new TheatreImpl(size);
         System.out.println("Movies are ");
         for (int i=0; i<size; i++){
             Movie movie = new Movie();
@@ -52,7 +53,7 @@ public class Runner {
         System.out.println("Enter the movie name update hero name: "); scanner.nextLine();
         String movieName1= scanner.next();
         System.out.println("Enter update hero name:");
-        theatre.updateHeroByMovieName(movieName,scanner.next());
+        theatre.updateHeroByMovieName(movieName1,scanner.next());
         theatre.getMovie();
 
         System.out.println("Enter the movie name update heroine name:"); scanner.nextLine();
@@ -74,16 +75,16 @@ public class Runner {
         theatre.getMovie();
 
         System.out.println("Enter heroine name to fetch movieName"); scanner.nextLine();
-        String movieName2 = theatre.getMovieNameByHeroine(scanner.next());
-        System.out.println(movieName2);
+        String heroine = theatre.getMovieNameByHeroine(scanner.next());
+        System.out.println(heroine);
 
         System.out.println("Enter director name to fetch movieName"); scanner.nextLine();
-        String movieName3 = theatre.getMovieNameByDirector(scanner.next());
-        System.out.println(movieName3);
+        String director = theatre.getMovieNameByDirector(scanner.next());
+        System.out.println(director);
 
         System.out.println("Enter producer name to fetch movie name"); scanner.nextLine();
-        String movieName5 = theatre.getMovieNameByProducer(scanner.next());
-        System.out.println(movieName5);
+        String producer = theatre.getMovieNameByProducer(scanner.next());
+        System.out.println(producer);
 
 
 

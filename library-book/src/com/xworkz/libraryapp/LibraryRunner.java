@@ -1,7 +1,9 @@
 package com.xworkz.libraryapp;
 
 import com.xworkz.libraryapp.book.BookDetails;
+import com.xworkz.libraryapp.exception.BookNotAddedException;
 import com.xworkz.libraryapp.library.Library;
+import com.xworkz.libraryapp.library.LibraryImpl;
 
 import java.util.Scanner;
 
@@ -9,12 +11,13 @@ public class LibraryRunner {
 
     public static void main(String[] args) {
 
+
         Scanner scanner = new Scanner(System.in);
         System.out.println("Enter No of Books:");
         int size = scanner.nextInt();
 
-        Library library = new Library(size);
-        for (int i=0; i<size; i++){
+        LibraryImpl library = new LibraryImpl(size);
+        for (int i = 0; i < size; i++) {
             BookDetails bookDetails = new BookDetails();
             System.out.println("Enter bookId:");
             bookDetails.setBookId(scanner.nextInt());
@@ -35,63 +38,127 @@ public class LibraryRunner {
         }
         library.getAllBooks();
 
-        System.out.println("Enter the book id update to book title:");scanner.nextLine();
-        int bookId = scanner.nextInt();
-        System.out.println("Enter the update book title:");
-        library.updateBookTitleByBookId(bookId, scanner.next());
-        library.getAllBooks();
+        String input = null;
+        do {
+            System.out.println("Press #1 to update book title to book id");
+            System.out.println("Press #2 to update book author name to book title");
+            System.out.println("Press #3 to update book title to book publisher");
+            System.out.println("Press #4 to update book price to book id ");
+            System.out.println("Press #5 to update book publication year to publisher");
+            System.out.println("Press #6 to book author fetch to book id");
+            System.out.println("Press #7 to Book publisher name fetch to book title");
+            System.out.println("Press #8 to book price fetch to book id");
+            System.out.println("Press #9 to Book pages fetch to book title");
+            System.out.println("Press #10 to Book publicationYear fetch to book publisher");
+            System.out.println("Press #11 to Book author fetch to book title");
+            System.out.println("Press #12 to Book publicationYear fetch to book author");
+            System.out.println("Press #13 to book information");
 
-        System.out.println("Enter the book title update to author name:");scanner.nextLine();
-        String title = scanner.next();
-        System.out.println("Enter update author name:");
-        library.updateAuthorNameByBookTitle(title, scanner.next());
-        library.getAllBooks();
+            int option = scanner.nextInt();
+            switch (option) {
+                case 1:
+                    System.out.println("Enter the book id update to book title:");
+                    scanner.nextLine();
+                    int bookId = scanner.nextInt();
+                    System.out.println("Enter the update book title:");
+                    library.updateBookTitleByBookId(bookId, scanner.next());
+                    break;
 
-        System.out.println("Enter the book publisher update to book title:"); scanner.nextLine();
-        String title1 = scanner.next();
-        System.out.println("Enter update publisher name:");
-        library.updatePublisherByBookTitle(title1, scanner.next());
-        library.getAllBooks();
+                case 2:
+                    System.out.println("Enter the book title update to author name:");
+                    scanner.nextLine();
+                    String title = scanner.next();
+                    System.out.println("Enter update author name:");
+                    library.updateAuthorNameByBookTitle(title, scanner.next());
+                    break;
 
-        System.out.println("Enter the book price update to book id: "); scanner.nextLine();
-        int bookId1 = scanner.nextInt();
-        System.out.println("Enter update price:");
-        library.updatePriceByBookId(bookId1,scanner.nextDouble());
-        library.getAllBooks();
+                case 3:
+                    System.out.println("Enter the book publisher update to book title:");
+                    scanner.nextLine();
+                    String title1 = scanner.next();
+                    System.out.println("Enter update publisher name:");
+                    library.updatePublisherByBookTitle(title1, scanner.next());
+                    break;
 
-        System.out.println("Enter the book publication year update to book publisher:"); scanner.nextLine();
-        String publisher = scanner.next();
-        System.out.println("Enter update publication year:");
-        library.updatePublicationYearByPublisher(publisher, scanner.nextInt());
-        library.getAllBooks();
+                case 4:
+                    System.out.println("Enter the book id update to book price: ");
+                    scanner.nextLine();
+                    int bookId1 = scanner.nextInt();
+                    System.out.println("Enter update price:");
+                    library.updatePriceByBookId(bookId1, scanner.nextDouble());
+                    break;
 
-        System.out.println("Book book id fetch to book author:");scanner.nextLine();
-        String author = library.getAuthorNameByBookId(scanner.nextInt());
-        System.out.println(author);
+                case 5:
+                    System.out.println("Enter the book publisher update to book publication year:");
+                    scanner.nextLine();
+                    String publisher = scanner.next();
+                    System.out.println("Enter update publication year:");
+                    library.updatePublicationYearByPublisher(publisher, scanner.nextInt());
+                    break;
 
-        System.out.println("Book title fetch to book publisher name:"); scanner.nextLine();
-        String publisher1 = library.getBookPublisherByBookTitle(scanner.next());
-        System.out.println(publisher1);
+                case 6:
+                    System.out.println("Book book id fetch to book author:");
+                    scanner.nextLine();
+                    String author = library.getAuthorNameByBookId(scanner.nextInt());
+                    System.out.println(author);
+                    break;
 
-        System.out.println("Book book id fetch to book price:"); scanner.nextLine();
-        double price = library.getBookPriceByBookId(scanner.nextInt());
-        System.out.println(price);
+                case 7:
+                    System.out.println("Book title fetch to book publisher name:");
+                    scanner.nextLine();
+                    String publisher1 = library.getBookPublisherByBookTitle(scanner.next());
+                    System.out.println(publisher1);
+                    break;
 
-        System.out.println("Book title fetch to book pages:"); scanner.nextLine();
-        int pages = library.getBookPagesByBookTitle(scanner.next());
-        System.out.println(pages);
+                case 8:
+                    System.out.println("Book book id fetch to book price:");
+                    scanner.nextLine();
+                    double price = library.getBookPriceByBookId(scanner.nextInt());
+                    System.out.println(price);
+                    break;
 
-        System.out.println("Book publisher fetch to book publicationYear:"); scanner.nextLine();
-        int publicationYear = library.getPublicationYearByBookPublisher(scanner.next());
-        System.out.println(publicationYear);
+                case 9:
+                    System.out.println("Book title fetch to book pages:");
+                    scanner.nextLine();
+                    int pages = library.getBookPagesByBookTitle(scanner.next());
+                    System.out.println(pages);
+                    break;
 
-        System.out.println("Book title fetch to book author:"); scanner.nextLine();
-        String title2 = library.getAuthorByBookTitle(scanner.next());
-        System.out.println(title2);
+                case 10:
+                    System.out.println("Book publisher fetch to book publicationYear:");
+                    scanner.nextLine();
+                    int publicationYear = library.getPublicationYearByBookPublisher(scanner.next());
+                    System.out.println(publicationYear);
+                    break;
 
-        System.out.println("Book author fetch to book publicationYear:"); scanner.nextLine();
-        int publisher2 = library.getPublicationYearByAuthor(scanner.next());
-        System.out.println(publisher2);
+                case 11:
+                    System.out.println("Book title fetch to book author:");
+                    scanner.nextLine();
+                    String title2 = library.getAuthorByBookTitle(scanner.next());
+                    System.out.println(title2);
+                    break;
+
+                case 12:
+                    System.out.println("Book author fetch to book publicationYear:");
+                    scanner.nextLine();
+                    int publisher2 = library.getPublicationYearByAuthor(scanner.next());
+                    System.out.println(publisher2);
+                    break;
+
+                case 13:
+                    library.getAllBooks();
+                    break;
+
+                default:
+                    System.out.println("Enter the valid option...");
+            }
+            System.out.println("Do you want to continue Yes / No");
+            input = scanner.next();
+        } while (input.equalsIgnoreCase("Yes"));
+
+        System.out.println("Thank You..............");
+    }
+}
 
         /*BookDetails bookDetails = new BookDetails();
         bookDetails.setBookId(1);
@@ -252,5 +319,5 @@ public class LibraryRunner {
         library.addBook(bookDetails12);
         library.addBook(bookDetails13);
         library.getAllBooks();*/
-    }
-}
+
+

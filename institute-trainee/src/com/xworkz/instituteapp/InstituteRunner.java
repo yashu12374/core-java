@@ -1,6 +1,7 @@
 package com.xworkz.instituteapp;
 
 import com.xworkz.instituteapp.institute.Institute;
+import com.xworkz.instituteapp.institute.InstituteImpl;
 import com.xworkz.instituteapp.trainee.TraineeDetails;
 
 import java.util.Scanner;
@@ -14,7 +15,7 @@ public class InstituteRunner {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Enter the no trainees:");
         int size =scanner.nextInt();
-        Institute institute = new Institute(size);
+        InstituteImpl institute = new InstituteImpl(size);
 
         for (int i=0; i<size; i++){
             TraineeDetails traineeDetails = new TraineeDetails();

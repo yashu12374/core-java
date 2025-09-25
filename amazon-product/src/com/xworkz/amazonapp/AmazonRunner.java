@@ -1,6 +1,7 @@
 package com.xworkz.amazonapp;
 
 import com.xworkz.amazonapp.amazon.Amazon;
+import com.xworkz.amazonapp.amazon.AmazonImpl;
 import com.xworkz.amazonapp.product.Product;
 
 import java.util.Scanner;
@@ -13,7 +14,7 @@ public class AmazonRunner {
         System.out.println("Enter no of Products:");
         int size = scanner.nextInt();
 
-        Amazon amazon = new Amazon(size);
+        AmazonImpl amazon = new AmazonImpl(size);
         System.out.println("Products are");
         for (int i=0; i<size; i++){
             Product product = new Product();
