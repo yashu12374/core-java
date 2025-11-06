@@ -1,0 +1,204 @@
+1) What is the role of the instanceof operator? Give an example.
+The instanceof operator in Java checks whether an object is an instance of a specific class or subclass.
+
+Example:
+java
+class Animal {}
+class Dog extends Animal {}
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(a instanceof Dog); 
+    }
+}
+
+2) How does Java handle multiple inheritance using interfaces, illustrate with an example.
+Java avoids multiple inheritance ambiguity using interfaces. A class can implement multiple interfaces.
+
+Example:
+java
+interfaces Hp{
+	void print();
+}
+interfaces Dell{
+	void show();
+}
+public class Laptop implement Hp , Dell{
+
+public void print() {
+        System.out.println("Printing the document");
+    }
+
+    public void show() {
+        System.out.println("Showing the document");
+    }
+}
+
+public class MultipleInheritanceExample {
+    public static void main(String[] args) {
+        Laptop lap = new Laptop();
+        lap.print();
+        lap.show();
+    }
+}
+
+3) What is dynamic binding? How is it different from static binding?
+Dynamic binding occurs at runtime and decides which method to call based on the object type. Static binding happens at compile time.
+
+Example:
+java
+class Animal {
+ void sound() { 
+ System.out.println("Animal sound"); 
+ }
+ }
+class Dog extends Animal {
+ void sound() {
+ System.out.println("Bark"); 
+ } 
+ }
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        a.sound(); 
+    }
+}
+
+4) Explain how the this and super keywords are used in Java with examples.
+this refers to the current class object; super refers to the parent class object.
+
+Example:
+java
+class Parent { 
+	Parent() { 
+	System.out.println("Parent Constructor"); 
+}
+ }
+class Child extends Parent {
+    Child() {
+        super();
+        System.out.println("Child Constructor");
+    }
+}
+
+5) What is constructor overloading? How does it differ from method overloading?
+Constructor overloading means having multiple constructors with different parameters. 
+Method overloading refers to multiple methods with the same name but different parameter lists.
+
+Example:
+java
+class Student {
+    Student() {}
+    Student(String name) {}
+}
+
+6) Illustrate with an example for upcasting and downcasting in inheritance.
+Upcasting: Subclass object referred by superclass variable.
+Downcasting: Casting superclass reference back to subclass.
+
+Example:
+java
+class Animal {}
+class Dog extends Animal {
+    void bark() { 
+	System.out.println("Bark"); }
+}
+// Upcasting
+Animal a = new Dog(); 
+downcasting: ((Dog)a).bark();
+
+7) How do default and static methods in interfaces enhance abstraction?
+Default and static methods in interfaces allow adding new functionalities without breaking existing code.
+
+Example:
+java
+interface Vehicle {
+    default void start() { System.out.println("Starting"); }
+    static void stop() { System.out.println("Stopped"); }
+}
+
+8) What is the difference between IS-A and HAS-A relationships in OOP?
+IS-A: Inheritance relationship (e.g, Dog IS-A Animal).
+HAS-A: Composition relationship (e.g, Car HAS-A Engine).
+
+9) Write a program to illustrate dynamic method dispatch in Java.
+java
+class A { 
+	void display() {
+	System.out.println("Class A"); 
+	}
+	}
+class B extends A { 
+	void display() { 
+	System.out.println("Class B"); 
+	}
+	}
+public class Test {
+    public static void main(String[] args) {
+        A obj = new B();
+        obj.display(); 
+    }
+}
+
+10) Write a program to demonstrate multiple interfaces implementation.
+java
+interface One { 
+	void show(); 
+	}
+interface Two {
+	void display();
+	}
+class Demo implements One, Two {
+    public void show() {
+	System.out.println("Show"); 
+	}
+    public void display() {
+	System.out.println("Display"); 
+	}
+}
+
+11) Differentiate between Collection and Collections in Java.
+Collection is an interface (e.g., List, Set). 
+Collections is a utility class with static methods for collection operations (like sort, reverse).
+
+12) Explain the difference between List, Set, and Map.
+>>List – Ordered, allows duplicates.
+>>Set – Unordered, no duplicates.
+>>Map – Key-value pairs.
+
+13) What is the difference between HashMap, LinkedHashMap, and TreeMap?
+>>HashMap – Unordered, fastest.
+>>LinkedHashMap – Maintains insertion order.
+>>TreeMap – Sorted by key.
+
+14) Write a program to remove all duplicates from a List of Strings while maintaining order.
+java
+List<String> list = Arrays.asList("A", "B", "A", "C");
+List<String> result = list.stream().distinct().toList();
+System.out.println(result);
+
+15) Write a program to convert a list of integers to a comma-separated string using Streams.
+java
+List<Integer> list = Arrays.asList(1, 2, 3);
+String result = list.stream().map(String::valueOf).collect(Collectors.joining(","));
+System.out.println(result);
+
+16) Write a program to count the total number of vowels in a list of strings using Streams.
+java
+List<String> words = Arrays.asList("apple", "banana");
+long count = words.stream()
+    .flatMapToInt(String::chars)
+    .mapToObj(c -> (char)c)
+    .filter(ch -> "AEIOUaeiou".indexOf(ch) != -1)
+    .count();
+System.out.println(count);
+
+17) Write a program to filter strings starting with 'A', convert them to uppercase, and sort alphabetically.
+java
+List<String> list = Arrays.asList("Apple", "Ant", "Ball", "Axe");
+List<String> result = list.stream()
+    .filter(s -> s.startsWith("A"))
+    .map(String::toUpperCase)
+    .sorted()
+    .toList();
+System.out.println(result);
